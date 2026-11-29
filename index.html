@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche 911 GT3 RS Showcase</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PORSCHE</div>
+    <nav class="nav-links">
+      <a href="#stage">MOTION</a>
+      <a href="#specs">SPECS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="stage" class="scroll-track">
+      <div class="sticky-viewport">
+        <!-- SVG 'P' path: goes up, curves right and down around the bowl, then left along the stem -->
+        <svg class="p-guide" viewBox="0 0 800 600" aria-hidden="true">
+          <path
+            id="p-motion-path"
+            d="M 240 480 L 240 130 L 490 130 C 585 130 585 305 490 305 L 240 305"
+            fill="none"
+          />
+        </svg>
+
+        <div id="car-mover" class="car-mover">
+          <div id="three-car-container" class="three-car-box"></div>
+          <img
+            id="fallback-car-img"
+            src="./assets/gt3rs.png"
+            alt="Porsche 911 GT3 RS"
+            class="fallback-car"
+            onerror="this.style.display='none'"
+          />
+        </div>
+
+        <div id="porsche-reveal" class="porsche-reveal">PORSCHE</div>
+      </div>
+    </section>
+
+    <section id="specs" class="specs-section">
+      <p class="eyebrow">PORSCHE · 911 GT3 RS</p>
+      <h2>ENGINEERED FOR PURE TRACK PERFORMANCE.</h2>
+      <p class="description">
+        High-downforce aerodynamics, sharp response, and track-focused engineering.
+      </p>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <strong>525 PS</strong>
+          <span>HIGH-REV NATURALLY ASPIRATED</span>
+        </div>
+        <div class="spec-card">
+          <strong>3.2 s</strong>
+          <span>0–100 KM/H</span>
+        </div>
+        <div class="spec-card">
+          <strong>296 KM/H</strong>
+          <span>TOP TRACK SPEED</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

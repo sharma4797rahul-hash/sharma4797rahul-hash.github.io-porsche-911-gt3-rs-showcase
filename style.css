@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #f4f1ea;
+  color: #111111;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(244, 241, 234, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.nav-links a {
+  color: #111111;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.scroll-track {
+  height: 340vh;
+  position: relative;
+}
+
+.sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.p-guide {
+  position: absolute;
+  width: min(92vw, 800px);
+  height: min(70vh, 600px);
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+.p-guide path {
+  stroke: #d5001c;
+  stroke-width: 3;
+  stroke-dasharray: 8 8;
+}
+
+.car-mover {
+  position: relative;
+  z-index: 5;
+  width: 220px;
+  height: 130px;
+  transform-origin: center center;
+}
+
+.three-car-box {
+  width: 100%;
+  height: 100%;
+}
+
+.three-car-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.fallback-car {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.porsche-reveal {
+  position: absolute;
+  z-index: 4;
+  font-size: clamp(3rem, 12vw, 9rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #d5001c;
+  opacity: 0;
+  transform: scale(0.82);
+  pointer-events: none;
+  user-select: none;
+}
+
+.specs-section {
+  background: #0d0d0f;
+  color: #ffffff;
+  padding: 96px 24px;
+  min-height: 80vh;
+}
+
+.eyebrow {
+  color: #ff2a44;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 12px;
+}
+
+.specs-section h2 {
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  max-width: 18ch;
+  margin-bottom: 16px;
+}
+
+.description {
+  color: #b7b7c2;
+  max-width: 52ch;
+  margin-bottom: 40px;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 900px;
+}
+
+.spec-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spec-card strong {
+  font-size: 1.6rem;
+}
+
+.spec-card span {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #9c9ca8;
+}
